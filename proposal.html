@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Asma ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#12061a;--bg2:#3d0e30;--text:#fff1f5;--accent:#ff4d79;--accent2:#ff8fab;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg1:#12061a;--bg2:#3d0e30}}
+:root[data-theme="dark"]{--bg1:#12061a;--bg2:#3d0e30}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 35%,var(--bg2),var(--bg1));color:var(--text);
+font-family:Georgia,'Times New Roman',serif;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stage{position:relative;z-index:2;padding:12px 24px;max-width:520px;width:100%}
+#flower{width:min(62vw,250px);height:min(38vh,330px);display:block;margin:0 auto;overflow:visible;
+filter:drop-shadow(0 0 18px rgba(255,77,121,.45))}
+.piece{opacity:0;transform-origin:0 0;animation:fly 1.2s cubic-bezier(.2,.9,.3,1.15) forwards;animation-delay:var(--d)}
+@keyframes fly{from{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.25)}to{opacity:1;transform:none}}
+.stem{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#sway{transform-origin:150px 390px;animation:sway 5s ease-in-out 8s infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.spark{opacity:0;animation:tw 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+#name{font-family:'Great Vibes','Snell Roundhand',cursive;font-size:clamp(54px,16vw,84px);line-height:1;margin:2px 0 10px;
+background:linear-gradient(90deg,#ffc2d1,#ff4d79,#ffd6e0);-webkit-background-clip:text;background-clip:text;color:transparent;
+opacity:0;letter-spacing:12px;transform:translateY(12px);animation:nm 2.2s ease-out 5.4s forwards}
+@keyframes nm{to{opacity:1;letter-spacing:2px;transform:none}}
+#text{font-size:clamp(19px,5vw,27px);line-height:1.5;min-height:3.4em;white-space:pre-line}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--accent2);margin-left:3px;animation:b 1s infinite;vertical-align:middle}
+@keyframes b{50%{opacity:0}}
+button{font-family:inherit;font-size:20px;border:0;border-radius:999px;padding:13px 32px;cursor:pointer;color:#fff;
+background:linear-gradient(135deg,var(--accent),#ff2d6f);box-shadow:0 8px 24px rgba(255,77,121,.45);transition:transform .2s}
+button:active{transform:scale(.95)}
+#next,#ask{opacity:0;pointer-events:none;transition:opacity 1s;margin-top:14px}
+.show{opacity:1!important;pointer-events:auto!important}
+#ask{display:none}
+#ask .row{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;height:64px}
+#no{background:#6b4b5c;box-shadow:none}
+#yes{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.glow #flower{filter:drop-shadow(0 0 30px rgba(255,120,160,.9))}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="stage">
+  <svg id="flower" viewBox="0 0 300 400" aria-label="Flower">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2d6f"/><stop offset="1" stop-color="#ff9bb8"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d79"/><stop offset="1" stop-color="#ffd0dc"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6bd18b"/><stop offset="1" stop-color="#1f7a4a"/></linearGradient>
+      <radialGradient id="g4"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb703"/></radialGradient>
+    </defs>
+    <g id="sway"></g>
+  </svg>
+  <div id="name">Asma</div>
+  <div id="text"></div>
+  <button id="next">Next 💌</button>
+  <div id="ask"><div class="row">
+    <button id="yes">Yes! 💍</button>
+    <button id="no">No 🙈</button>
+  </div></div>
+</div>
+<script>
+// ====== EDIT THESE ======
+const HER_NAME = "Asma";
+const MY_NAME  = "Tomar Ami";
+const STEPS = [
+  "Hey " + HER_NAME + " ❤️",
+  "Tumi amar hasi, amar shanti,\namar shob kichu.",
+  "Tomar ekta hasi dekhle\namar shob klanti dur hoye jay 🌸",
+  "Tumi jeno amar jiboner\nshobcheye sundor golpo.",
+  "Tomar choke ami dekhi\namar shara jibon er shopno ✨",
+  "Tumi pashe thakle\nprothibi ta onek shundor lage.",
+  "Ei jibon ta tomar sathe\nkatate chai, protita din, protita raat.",
+  "Tai aaj ekta kotha\nbolte chai…"
+];
+const QUESTION = HER_NAME + ", will you marry me? 💍";
+const FINAL = "Tumi ‘Yes’ bolle, ami shobcheye bhaggoban manush! 🥹\nI love you forever ❤️\n— " + MY_NAME;
+// ========================
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const rnd = (a,b)=>a+Math.random()*(b-a);
+function mk(tag, attrs, parent){
+  const e = document.createElementNS(NS, tag);
+  for(const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e); return e;
+}
+// a flying "piece": outer group places it, inner element animates in from a random spot
+function piece(parent, place, tag, attrs, delay){
+  const g = mk('g', {transform: place}, parent);
+  const p = mk(tag, attrs, g);
+  p.classList.add('piece');
+  p.style.setProperty('--x', rnd(-260,260).toFixed(0)+'px');
+  p.style.setProperty('--y', rnd(-300,200).toFixed(0)+'px');
+  p.style.setProperty('--r', rnd(-300,300).toFixed(0)+'deg');
+  p.style.setProperty('--d', delay.toFixed(2)+'s');
+  return p;
+}
+(function buildFlower(){
+  const root = $('sway');
+  // stem draws itself
+  mk('path', {d:'M150 160 C138 230 168 310 150 392', pathLength:1, fill:'none', stroke:'url(#g3)', 'stroke-width':7, 'stroke-linecap':'round', class:'stem'}, root);
+  // leaves fly in as pieces
+  const leaf = 'M0 0 C30 -34 84 -34 104 -6 C72 18 30 16 0 0Z';
+  piece(root, 'translate(152 318) rotate(-8)', 'path', {d:leaf, fill:'url(#g3)'}, 1.3);
+  piece(root, 'translate(148 276) scale(-1 1) rotate(-12)', 'path', {d:leaf, fill:'url(#g3)'}, 1.6);
+  // outer petals
+  const big = 'M0 0 C-32 -26 -36 -92 0 -122 C36 -92 32 -26 0 0Z';
+  const small = 'M0 0 C-21 -20 -23 -64 0 -86 C23 -64 21 -20 0 0Z';
+  const n1 = 14, n2 = 10;
+  for(let i=0;i<n1;i++){
+    piece(root, `translate(150 150) rotate(${i*360/n1})`, 'path', {d:big, fill:'url(#g1)', stroke:'#ff6f95', 'stroke-width':1, opacity:1}, 1.8 + i*0.12 + rnd(0,.15));
+  }
+  for(let i=0;i<n2;i++){
+    piece(root, `translate(150 150) rotate(${i*360/n2+18})`, 'path', {d:small, fill:'url(#g2)', stroke:'#ff8fab', 'stroke-width':1}, 3.4 + i*0.1 + rnd(0,.12));
+  }
+  // golden centre: seeds fly in too
+  piece(root, 'translate(150 150)', 'circle', {r:17, fill:'url(#g4)'}, 4.7);
+  for(let i=0;i<14;i++){
+    const a = Math.random()*6.283, d = Math.random()*11;
+    piece(root, `translate(${150+Math.cos(a)*d} ${150+Math.sin(a)*d})`, 'circle', {r:1.8, fill:'#c77700'}, 4.9 + i*0.04);
+  }
+  // sparkles around the bloom
+  for(let i=0;i<14;i++){
+    const a = Math.random()*6.283, d = rnd(100,165);
+    const s = mk('circle', {cx:150+Math.cos(a)*d, cy:150+Math.sin(a)*d*0.9, r:rnd(1.5,3.2), fill:'#fff3b0'}, root);
+    s.classList.add('spark'); s.style.setProperty('--d', (5.5+rnd(0,3)).toFixed(2)+'s');
+    s.style.transformOrigin = `${s.getAttribute('cx')}px ${s.getAttribute('cy')}px`;
+  }
+})();
+
+const text = $('text'), next = $('next'), ask = $('ask'), no = $('no'), yes = $('yes');
+let step = 0, typing = false;
+function type(msg, done){
+  typing = true; text.innerHTML = ''; let i = 0;
+  const cur = document.createElement('span'); cur.className = 'cursor';
+  const node = document.createTextNode(''); text.append(node, cur);
+  const t = setInterval(()=>{
+    node.nodeValue += msg[i++];
+    if(i >= msg.length){ clearInterval(t); cur.remove(); typing = false; done && done(); }
+  }, 55);
+}
+function play(){
+  next.classList.remove('show');
+  if(step < STEPS.length){ type(STEPS[step++], ()=>setTimeout(()=>next.classList.add('show'),500)); }
+  else { next.style.display='none'; type(QUESTION, ()=>{ ask.style.display='block'; setTimeout(()=>ask.classList.add('show'),50); }); }
+}
+next.onclick = ()=>{ if(!typing) play(); };
+
+function dodge(e){
+  e.preventDefault();
+  no.style.transform = `translate(${(Math.random()-.5)*Math.min(240,innerWidth-140)}px,${(Math.random()-.5)*160}px)`;
+  yes.style.fontSize = Math.min(32, parseFloat(getComputedStyle(yes).fontSize)+2) + 'px';
+}
+no.addEventListener('mouseenter', dodge);
+no.addEventListener('touchstart', dodge, {passive:false});
+no.addEventListener('click', dodge);
+
+// background hearts + confetti
+const cv = $('c'), ctx = cv.getContext('2d'); let W, H, parts = [], party = false;
+function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener('resize', size); size();
+const COLORS = ['#ff4d79','#ff8fab','#ffc2d1','#ff2d6f','#ffd6e0','#ffb3c6'];
+function spawn(burst){
+  return { x: burst ? W/2 : Math.random()*W, y: burst ? H/2 : H+20,
+    s: 7+Math.random()*(burst?20:14),
+    vx: burst ? (Math.random()-.5)*14 : (Math.random()-.5)*.6,
+    vy: burst ? -Math.random()*14-2 : -(.6+Math.random()*1.4),
+    g: burst ? .25 : 0, a: .3+Math.random()*.6, c: COLORS[Math.random()*COLORS.length|0], r: Math.random()*6 };
+}
+function heart(x,y,s,c,a){
+  ctx.save(); ctx.translate(x,y); ctx.globalAlpha=a; ctx.fillStyle=c; ctx.beginPath();
+  ctx.moveTo(0,s/4);
+  ctx.bezierCurveTo(0,-s/3,-s,-s/3,-s,s/4);
+  ctx.bezierCurveTo(-s,s*.7,0,s,0,s*1.2);
+  ctx.bezierCurveTo(0,s,s,s*.7,s,s/4);
+  ctx.bezierCurveTo(s,-s/3,0,-s/3,0,s/4);
+  ctx.fill(); ctx.restore();
+}
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  if(Math.random() < (party ? .6 : .07)) parts.push(spawn(false));
+  parts = parts.filter(p=>p.y > -40 && p.y < H+60 && p.a > .02);
+  for(const p of parts){
+    p.vy += p.g; p.x += p.vx + Math.sin(p.y/40+p.r)*.4; p.y += p.vy;
+    if(p.g) p.a -= .004;
+    heart(p.x,p.y,p.s,p.c,p.a);
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+
+yes.onclick = ()=>{
+  party = true; document.body.classList.add('glow');
+  for(let i=0;i<140;i++) parts.push(spawn(true));
+  setInterval(()=>{ for(let i=0;i<30;i++) parts.push(spawn(true)); }, 2500);
+  ask.style.display = 'none';
+  type(FINAL);
+};
+
+setTimeout(play, 8200); // after the flower has bloomed
+</script>
+</body>
+</html>
